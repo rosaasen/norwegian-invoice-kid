@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "norwegian-invoice-kid"
+version = "1.0.0"
+description = "Zero-dependency generation, validation and formatting of Norwegian KID numbers (MOD10/MOD11), organisation numbers and bank account numbers."
+readme = "../README.md"
+license = "MIT"
+license-files = ["../LICENSE"]
+authors = [{ name = "ROSÅSEN AS" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["norway", "kid", "mod10", "mod11", "luhn", "organisation-number", "account-number"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://rosaasen.github.io/norwegian-invoice-kid/"
+Repository = "https://github.com/rosaasen/norwegian-invoice-kid"
+
+[tool.setuptools]
+packages = ["norwegian_invoice_kid"]
+
+[tool.setuptools.package-data]
+norwegian_invoice_kid = ["py.typed"]
