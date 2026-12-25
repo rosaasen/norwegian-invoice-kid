@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>norwegian-invoice-kid – Norwegian KID, organisation and account numbers</title>
+  <meta name="description" content="Generate, validate and format Norwegian KID numbers (MOD10/MOD11), organisation numbers and bank account numbers. Runs entirely in the browser.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f3a5f'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='12' fill='white' text-anchor='middle'%3EKID%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>norwegian-invoice-kid</h1>
+      <p>Generate, validate and format Norwegian <strong>KID numbers</strong> (MOD10 and MOD11), <strong>organisation numbers</strong> and <strong>bank account numbers</strong>. Everything runs locally in your browser.</p>
+      <nav aria-label="Sections">
+        <a href="#kid">KID</a>
+        <a href="#org">Organisation number</a>
+        <a href="#account">Account number</a>
+        <a href="https://github.com/rosaasen/norwegian-invoice-kid">Source on GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- KID -->
+    <section id="kid" class="card" aria-labelledby="kid-title">
+      <h2 id="kid-title">KID number <span class="tag">MOD10 &amp; MOD11</span></h2>
+
+      <div class="grid">
+        <form id="kid-gen-form" class="panel" novalidate>
+          <h3>Generate</h3>
+          <label for="kid-base">Base number (1–24 digits)</label>
+          <input id="kid-base" name="base" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="e.g. 12345670112345">
+          <fieldset class="inline">
+            <legend>Algorithm</legend>
+            <label><input type="radio" name="kid-alg" value="mod10" checked> MOD10 (Luhn)</label>
+            <label><input type="radio" name="kid-alg" value="mod11"> MOD11</label>
+          </fieldset>
+          <div class="actions">
+            <button type="submit" class="primary">Generate KID</button>
+          </div>
+          <div class="examples" aria-label="KID generation examples">
+            <span>Examples:</span>
+            <button type="button" data-kid-base="12345670112345">12345670112345</button>
+            <button type="button" data-kid-base="569" data-kid-alg="mod11">569 (MOD11 gives “-”)</button>
+            <button type="button" data-kid-base="0000000567">0000000567</button>
+          </div>
+          <div id="kid-gen-result" class="result" role="status" aria-live="polite"></div>
+        </form>
+
+        <form id="kid-val-form" class="panel" novalidate>
+          <h3>Validate</h3>
+          <label for="kid-input">KID (2–25 characters)</label>
+          <input id="kid-input" name="kid" autocomplete="off" spellcheck="false" placeholder="e.g. 123456701123453">
+          <label class="check"><input type="checkbox" id="kid-allow-dash" checked> Accept trailing “-” as MOD11 check character</label>
+          <div class="actions">
+            <button type="submit" class="primary">Validate KID</button>
+          </div>
+          <div class="examples" aria-label="KID validation examples">
+            <span>Examples:</span>
+            <button type="button" data-kid-validate="123456701123453">123456701123453</button>
+            <button type="button" data-kid-validate="123456701123458">123456701123458</button>
+            <button type="button" data-kid-validate="569-">569-</button>
+            <button type="button" data-kid-validate="123456701123454">123456701123454</button>
+          </div>
+          <div id="kid-val-result" class="result" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Organisation number -->
+    <section id="org" class="card" aria-labelledby="org-title">
+      <h2 id="org-title">Organisation number <span class="tag">MOD11</span></h2>
+      <div class="grid">
+        <form id="org-val-form" class="panel" novalidate>
+          <h3>Validate and format</h3>
+          <label for="org-input">Organisation number (9 digits)</label>
+          <input id="org-input" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="e.g. 974 760 673">
+          <div class="actions">
+            <button type="submit" class="primary">Validate</button>
+          </div>
+          <div class="examples" aria-label="Organisation number examples">
+            <span>Examples:</span>
+            <button type="button" data-org-validate="974760673">974760673</button>
+            <button type="button" data-org-validate="974 761 076">974 761 076</button>
+            <button type="button" data-org-validate="974760674">974760674</button>
+          </div>
+          <div id="org-val-result" class="result" role="status" aria-live="polite"></div>
+        </form>
+
+        <form id="org-gen-form" class="panel" novalidate>
+          <h3>Generate test number</h3>
+          <label for="org-base">Base (8 digits)</label>
+          <input id="org-base" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="e.g. 12345678">
+          <div class="actions">
+            <button type="submit" class="primary">Generate</button>
+          </div>
+          <div class="examples" aria-label="Organisation number base examples">
+            <span>Examples:</span>
+            <button type="button" data-org-base="12345678">12345678</button>
+            <button type="button" data-org-base="97476067">97476067</button>
+          </div>
+          <div id="org-gen-result" class="result" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+      <p class="note">A valid check digit only means the number is well formed. It does not mean the organisation is registered.</p>
+    </section>
+
+    <!-- Account number -->
+    <section id="account" class="card" aria-labelledby="account-title">
+      <h2 id="account-title">Bank account number <span class="tag">MOD11</span></h2>
+      <div class="grid">
+        <form id="account-val-form" class="panel" novalidate>
+          <h3>Validate and format</h3>
+          <label for="account-input">Account number (11 digits, dots and spaces allowed)</label>
+          <input id="account-input" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="e.g. 1234.56.78903">
+          <div class="actions">
+            <button type="submit" class="primary">Validate</button>
+          </div>
+          <div class="examples" aria-label="Account number examples">
+            <span>Examples (synthetic):</span>
+            <button type="button" data-account-validate="1000.00.00030">1000.00.00030</button>
+            <button type="button" data-account-validate="12345678903">12345678903</button>
+          </div>
+          <div id="account-val-result" class="result" role="status" aria-live="polite"></div>
+        </form>
+
+        <form id="account-gen-form" class="panel" novalidate>
+          <h3>Generate test number</h3>
+          <label for="account-base">Base (10 digits)</label>
+          <input id="account-base" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="e.g. 1234567890">
+          <div class="actions">
+            <button type="submit" class="primary">Generate</button>
+          </div>
+          <div class="examples" aria-label="Account number base examples">
+            <span>Examples (synthetic):</span>
+            <button type="button" data-account-base="1234567890">1234567890</button>
+            <button type="button" data-account-base="1000000009">1000000009 (no check digit)</button>
+          </div>
+          <div id="account-gen-result" class="result" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+      <p class="note">Generated account and organisation numbers are for testing check-digit logic only.</p>
+    </section>
+
+    <section class="card" aria-labelledby="alg-title">
+      <h2 id="alg-title">Algorithms</h2>
+      <dl class="algos">
+        <dt>KID MOD10 (Luhn)</dt>
+        <dd>Weights 2, 1, 2, 1 … from the right of the base. Digits of each product are summed. Check digit = (10 − sum mod 10) mod 10.</dd>
+        <dt>KID MOD11</dt>
+        <dd>Weights 2, 3, 4, 5, 6, 7, repeating, from the right of the base. Check digit = 11 − (sum mod 11). Remainder 0 gives 0; remainder 1 gives “-”.</dd>
+        <dt>Organisation number</dt>
+        <dd>9 digits. Weights 3, 2, 7, 6, 5, 4, 3, 2 from the left. Remainder 1 means no valid check digit exists.</dd>
+        <dt>Account number</dt>
+        <dd>11 digits. Weights 5, 4, 3, 2, 7, 6, 5, 4, 3, 2 from the left. Remainder 1 means no valid check digit exists.</dd>
+      </dl>
+      <p class="note">Input: whitespace is ignored everywhere; account numbers may also contain dots. Other characters are rejected. Only strings of ASCII digits are accepted.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">MIT License · © 2026 ROSÅSEN AS · <a href="https://github.com/rosaasen/norwegian-invoice-kid">rosaasen/norwegian-invoice-kid</a></div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
