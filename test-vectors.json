@@ -1,0 +1,2216 @@
+{
+  "_comment": "Shared test vectors for the JavaScript and Python implementations. Public organisation numbers from the Brønnøysund Register Centre; all other numbers are synthetic. Checked 2026-12-25.",
+  "sources": [
+    "https://www.brreg.no/en/about-us-2/our-registers/about-the-central-coordinating-register-for-legal-entities-ccr/about-the-organisation-number/",
+    "https://data.brreg.no/enhetsregisteret/api/enheter/974760673",
+    "https://data.brreg.no/enhetsregisteret/api/enheter/974761076"
+  ],
+  "kidMod10CheckDigit": [
+    {
+      "base": "4",
+      "expected": "2"
+    },
+    {
+      "base": "0",
+      "expected": "0"
+    },
+    {
+      "base": "4501",
+      "expected": "3"
+    },
+    {
+      "base": "12345670112345",
+      "expected": "3"
+    },
+    {
+      "base": "567",
+      "expected": "8"
+    },
+    {
+      "base": "0000000567",
+      "expected": "8"
+    },
+    {
+      "base": "999999999999999999999999",
+      "expected": "4"
+    },
+    {
+      "base": "000000000000000000000000",
+      "expected": "0"
+    },
+    {
+      "base": "19",
+      "expected": "0"
+    },
+    {
+      "base": "1424215940676",
+      "expected": "0"
+    },
+    {
+      "base": "393",
+      "expected": "9"
+    },
+    {
+      "base": "34657370927394788420",
+      "expected": "7"
+    },
+    {
+      "base": "1059438154257442",
+      "expected": "6"
+    },
+    {
+      "base": "19480",
+      "expected": "3"
+    },
+    {
+      "base": "788853643",
+      "expected": "5"
+    },
+    {
+      "base": "29906412864497162",
+      "expected": "4"
+    },
+    {
+      "base": "11248",
+      "expected": "2"
+    },
+    {
+      "base": "",
+      "expected": null
+    },
+    {
+      "base": "1234567890123456789012345",
+      "expected": null
+    },
+    {
+      "base": "12a4",
+      "expected": null
+    },
+    {
+      "base": "12-4",
+      "expected": null
+    },
+    {
+      "base": null,
+      "expected": null
+    },
+    {
+      "base": 4501,
+      "expected": null
+    }
+  ],
+  "kidMod10Generate": [
+    {
+      "base": "4",
+      "expected": "42"
+    },
+    {
+      "base": "0",
+      "expected": "00"
+    },
+    {
+      "base": "4501",
+      "expected": "45013"
+    },
+    {
+      "base": "12345670112345",
+      "expected": "123456701123453"
+    },
+    {
+      "base": "567",
+      "expected": "5678"
+    },
+    {
+      "base": "0000000567",
+      "expected": "00000005678"
+    },
+    {
+      "base": "999999999999999999999999",
+      "expected": "9999999999999999999999994"
+    },
+    {
+      "base": "000000000000000000000000",
+      "expected": "0000000000000000000000000"
+    },
+    {
+      "base": "19",
+      "expected": "190"
+    },
+    {
+      "base": "1424215940676",
+      "expected": "14242159406760"
+    },
+    {
+      "base": "393",
+      "expected": "3939"
+    },
+    {
+      "base": "34657370927394788420",
+      "expected": "346573709273947884207"
+    },
+    {
+      "base": "1059438154257442",
+      "expected": "10594381542574426"
+    },
+    {
+      "base": "19480",
+      "expected": "194803"
+    },
+    {
+      "base": "788853643",
+      "expected": "7888536435"
+    },
+    {
+      "base": "29906412864497162",
+      "expected": "299064128644971624"
+    },
+    {
+      "base": "11248",
+      "expected": "112482"
+    }
+  ],
+  "kidMod10Validate": [
+    {
+      "input": "00",
+      "valid": true,
+      "note": "shortest length 2"
+    },
+    {
+      "input": "00",
+      "valid": true,
+      "note": "shortest length 2, valid"
+    },
+    {
+      "input": "1000000000000000000000009",
+      "valid": true,
+      "note": "longest length 25"
+    },
+    {
+      "input": "0000000000000000000000000",
+      "valid": true,
+      "note": "all zeros base, length 25"
+    },
+    {
+      "input": "00000000000000000000000000",
+      "valid": false,
+      "note": "length 26"
+    },
+    {
+      "input": "9999999999999999999999994",
+      "valid": true,
+      "note": "length 25"
+    },
+    {
+      "input": "42",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "43",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "00",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "01",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "45013",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "45014",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "123456701123453",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "123456701123454",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "5678",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "5679",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "00000005678",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "00000005679",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "9999999999999999999999994",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "9999999999999999999999995",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "0000000000000000000000000",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "0000000000000000000000001",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "190",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "191",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "14242159406760",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "14242159406761",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "3939",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "3930",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "346573709273947884207",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "346573709273947884208",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "10594381542574426",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "10594381542574427",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "194803",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "194804",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "7888536435",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "7888536436",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "299064128644971624",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "299064128644971625",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "112482",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "112483",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "123456701123453",
+      "valid": true,
+      "note": "MPS example base 12345670112345 check 3"
+    },
+    {
+      "input": "123456701123454",
+      "valid": false,
+      "note": "MPS example with wrong check digit"
+    },
+    {
+      "input": "45013",
+      "valid": true,
+      "note": "example base 4501"
+    },
+    {
+      "input": "45012",
+      "valid": false,
+      "note": "example base 4501 wrong MOD10"
+    },
+    {
+      "input": "4",
+      "valid": false,
+      "note": "length 1"
+    },
+    {
+      "input": "7",
+      "valid": false,
+      "note": "length 1"
+    },
+    {
+      "input": "99999999999999999999999940",
+      "valid": false,
+      "note": "length 26"
+    },
+    {
+      "input": "45 013",
+      "valid": true,
+      "note": "space separator removed"
+    },
+    {
+      "input": "4501a",
+      "valid": false,
+      "note": "non-digit"
+    },
+    {
+      "input": "4501-",
+      "valid": false,
+      "note": "dash not allowed in MOD10"
+    },
+    {
+      "input": "-45013",
+      "valid": false,
+      "note": "leading dash"
+    },
+    {
+      "input": "",
+      "valid": false,
+      "note": "empty"
+    },
+    {
+      "input": null,
+      "valid": false,
+      "note": "not a string"
+    },
+    {
+      "input": 45013,
+      "valid": false,
+      "note": "number, not a string"
+    },
+    {
+      "input": "45.013",
+      "valid": false,
+      "note": "dot not a KID separator"
+    }
+  ],
+  "kidMod11CheckDigit": [
+    {
+      "base": "4",
+      "expected": "3"
+    },
+    {
+      "base": "4501",
+      "expected": "2"
+    },
+    {
+      "base": "12345670112345",
+      "expected": "8"
+    },
+    {
+      "base": "569",
+      "expected": "-"
+    },
+    {
+      "base": "0000000569",
+      "expected": "-"
+    },
+    {
+      "base": "122222222222222222222222",
+      "expected": "0"
+    },
+    {
+      "base": "14",
+      "expected": "0"
+    },
+    {
+      "base": "6",
+      "expected": "-"
+    },
+    {
+      "base": "10000000000000000000003",
+      "expected": "-"
+    },
+    {
+      "base": "837190555",
+      "expected": "4"
+    },
+    {
+      "base": "69389039765856366",
+      "expected": "6"
+    },
+    {
+      "base": "9978512625431",
+      "expected": "1"
+    },
+    {
+      "base": "065708602",
+      "expected": "9"
+    },
+    {
+      "base": "38119877395745",
+      "expected": "8"
+    },
+    {
+      "base": "881107704638105661123156",
+      "expected": "-"
+    },
+    {
+      "base": "967243",
+      "expected": "5"
+    },
+    {
+      "base": "06361",
+      "expected": "4"
+    },
+    {
+      "base": "92",
+      "expected": "2"
+    },
+    {
+      "base": "19662",
+      "expected": "2"
+    },
+    {
+      "base": "",
+      "expected": null
+    },
+    {
+      "base": "1111111111111111111111111",
+      "expected": null
+    },
+    {
+      "base": "5-9",
+      "expected": null
+    },
+    {
+      "base": null,
+      "expected": null
+    }
+  ],
+  "kidMod11Generate": [
+    {
+      "base": "4",
+      "allowDash": true,
+      "expected": "43"
+    },
+    {
+      "base": "4",
+      "allowDash": false,
+      "expected": "43"
+    },
+    {
+      "base": "4501",
+      "allowDash": true,
+      "expected": "45012"
+    },
+    {
+      "base": "4501",
+      "allowDash": false,
+      "expected": "45012"
+    },
+    {
+      "base": "12345670112345",
+      "allowDash": true,
+      "expected": "123456701123458"
+    },
+    {
+      "base": "12345670112345",
+      "allowDash": false,
+      "expected": "123456701123458"
+    },
+    {
+      "base": "569",
+      "allowDash": true,
+      "expected": "569-"
+    },
+    {
+      "base": "569",
+      "allowDash": false,
+      "expected": null
+    },
+    {
+      "base": "0000000569",
+      "allowDash": true,
+      "expected": "0000000569-"
+    },
+    {
+      "base": "0000000569",
+      "allowDash": false,
+      "expected": null
+    },
+    {
+      "base": "122222222222222222222222",
+      "allowDash": true,
+      "expected": "1222222222222222222222220"
+    },
+    {
+      "base": "122222222222222222222222",
+      "allowDash": false,
+      "expected": "1222222222222222222222220"
+    },
+    {
+      "base": "14",
+      "allowDash": true,
+      "expected": "140"
+    },
+    {
+      "base": "14",
+      "allowDash": false,
+      "expected": "140"
+    },
+    {
+      "base": "6",
+      "allowDash": true,
+      "expected": "6-"
+    },
+    {
+      "base": "6",
+      "allowDash": false,
+      "expected": null
+    },
+    {
+      "base": "10000000000000000000003",
+      "allowDash": true,
+      "expected": "10000000000000000000003-"
+    },
+    {
+      "base": "10000000000000000000003",
+      "allowDash": false,
+      "expected": null
+    },
+    {
+      "base": "837190555",
+      "allowDash": true,
+      "expected": "8371905554"
+    },
+    {
+      "base": "837190555",
+      "allowDash": false,
+      "expected": "8371905554"
+    },
+    {
+      "base": "69389039765856366",
+      "allowDash": true,
+      "expected": "693890397658563666"
+    },
+    {
+      "base": "69389039765856366",
+      "allowDash": false,
+      "expected": "693890397658563666"
+    },
+    {
+      "base": "9978512625431",
+      "allowDash": true,
+      "expected": "99785126254311"
+    },
+    {
+      "base": "9978512625431",
+      "allowDash": false,
+      "expected": "99785126254311"
+    },
+    {
+      "base": "065708602",
+      "allowDash": true,
+      "expected": "0657086029"
+    },
+    {
+      "base": "065708602",
+      "allowDash": false,
+      "expected": "0657086029"
+    },
+    {
+      "base": "38119877395745",
+      "allowDash": true,
+      "expected": "381198773957458"
+    },
+    {
+      "base": "38119877395745",
+      "allowDash": false,
+      "expected": "381198773957458"
+    },
+    {
+      "base": "881107704638105661123156",
+      "allowDash": true,
+      "expected": "881107704638105661123156-"
+    },
+    {
+      "base": "881107704638105661123156",
+      "allowDash": false,
+      "expected": null
+    },
+    {
+      "base": "967243",
+      "allowDash": true,
+      "expected": "9672435"
+    },
+    {
+      "base": "967243",
+      "allowDash": false,
+      "expected": "9672435"
+    },
+    {
+      "base": "06361",
+      "allowDash": true,
+      "expected": "063614"
+    },
+    {
+      "base": "06361",
+      "allowDash": false,
+      "expected": "063614"
+    },
+    {
+      "base": "92",
+      "allowDash": true,
+      "expected": "922"
+    },
+    {
+      "base": "92",
+      "allowDash": false,
+      "expected": "922"
+    },
+    {
+      "base": "19662",
+      "allowDash": true,
+      "expected": "196622"
+    },
+    {
+      "base": "19662",
+      "allowDash": false,
+      "expected": "196622"
+    }
+  ],
+  "kidMod11Validate": [
+    {
+      "input": "43",
+      "allowDash": true,
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "43",
+      "allowDash": false,
+      "valid": true,
+      "note": "generated, dash disallowed"
+    },
+    {
+      "input": "44",
+      "allowDash": true,
+      "valid": false,
+      "note": "altered check digit"
+    },
+    {
+      "input": "45012",
+      "allowDash": true,
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "45012",
+      "allowDash": false,
+      "valid": true,
+      "note": "generated, dash disallowed"
+    },
+    {
+      "input": "45013",
+      "allowDash": true,
+      "valid": false,
+      "note": "altered check digit"
+    },
+    {
+      "input": "123456701123458",
+      "allowDash": true,
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "123456701123458",
+      "allowDash": false,
+      "valid": true,
+      "note": "generated, dash disallowed"
+    },
+    {
+      "input": "123456701123459",
+      "allowDash": true,
+      "valid": false,
+      "note": "altered check digit"
+    },
+    {
+      "input": "569-",
+      "allowDash": true,
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "569-",
+      "allowDash": false,
+      "valid": false,
+      "note": "generated, dash disallowed"
+    },
+    {
+      "input": "5690",
+      "allowDash": true,
+      "valid": false,
+      "note": "dash replaced by 0"
+    },
+    {
+      "input": "5691",
+      "allowDash": true,
+      "valid": false,
+      "note": "dash replaced by 1"
+    },
+    {
+      "input": "0000000569-",
+      "allowDash": true,
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "0000000569-",
+      "allowDash": false,
+      "valid": false,
+      "note": "generated, dash disallowed"
+    },
+    {
+      "input": "00000005690",
+      "allowDash": true,
+      "valid": false,
+      "note": "dash replaced by 0"
+    },
+    {
+      "input": "00000005691",
+      "allowDash": true,
+      "valid": false,
+      "note": "dash replaced by 1"
+    },
+    {
+      "input": "1222222222222222222222220",
+      "allowDash": true,
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "1222222222222222222222220",
+      "allowDash": false,
+      "valid": true,
+      "note": "generated, dash disallowed"
+    },
+    {
+      "input": "1222222222222222222222221",
+      "allowDash": true,
+      "valid": false,
+      "note": "altered check digit"
+    },
+    {
+      "input": "140",
+      "allowDash": true,
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "140",
+      "allowDash": false,
+      "valid": true,
+      "note": "generated, dash disallowed"
+    },
+    {
+      "input": "141",
+      "allowDash": true,
+      "valid": false,
+      "note": "altered check digit"
+    },
+    {
+      "input": "6-",
+      "allowDash": true,
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "6-",
+      "allowDash": false,
+      "valid": false,
+      "note": "generated, dash disallowed"
+    },
+    {
+      "input": "60",
+      "allowDash": true,
+      "valid": false,
+      "note": "dash replaced by 0"
+    },
+    {
+      "input": "61",
+      "allowDash": true,
+      "valid": false,
+      "note": "dash replaced by 1"
+    },
+    {
+      "input": "10000000000000000000003-",
+      "allowDash": true,
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "10000000000000000000003-",
+      "allowDash": false,
+      "valid": false,
+      "note": "generated, dash disallowed"
+    },
+    {
+      "input": "100000000000000000000030",
+      "allowDash": true,
+      "valid": false,
+      "note": "dash replaced by 0"
+    },
+    {
+      "input": "100000000000000000000031",
+      "allowDash": true,
+      "valid": false,
+      "note": "dash replaced by 1"
+    },
+    {
+      "input": "8371905554",
+      "allowDash": true,
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "8371905554",
+      "allowDash": false,
+      "valid": true,
+      "note": "generated, dash disallowed"
+    },
+    {
+      "input": "8371905555",
+      "allowDash": true,
+      "valid": false,
+      "note": "altered check digit"
+    },
+    {
+      "input": "693890397658563666",
+      "allowDash": true,
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "693890397658563666",
+      "allowDash": false,
+      "valid": true,
+      "note": "generated, dash disallowed"
+    },
+    {
+      "input": "693890397658563667",
+      "allowDash": true,
+      "valid": false,
+      "note": "altered check digit"
+    },
+    {
+      "input": "99785126254311",
+      "allowDash": true,
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "99785126254311",
+      "allowDash": false,
+      "valid": true,
+      "note": "generated, dash disallowed"
+    },
+    {
+      "input": "99785126254312",
+      "allowDash": true,
+      "valid": false,
+      "note": "altered check digit"
+    },
+    {
+      "input": "0657086029",
+      "allowDash": true,
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "0657086029",
+      "allowDash": false,
+      "valid": true,
+      "note": "generated, dash disallowed"
+    },
+    {
+      "input": "0657086020",
+      "allowDash": true,
+      "valid": false,
+      "note": "altered check digit"
+    },
+    {
+      "input": "381198773957458",
+      "allowDash": true,
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "381198773957458",
+      "allowDash": false,
+      "valid": true,
+      "note": "generated, dash disallowed"
+    },
+    {
+      "input": "381198773957459",
+      "allowDash": true,
+      "valid": false,
+      "note": "altered check digit"
+    },
+    {
+      "input": "881107704638105661123156-",
+      "allowDash": true,
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "881107704638105661123156-",
+      "allowDash": false,
+      "valid": false,
+      "note": "generated, dash disallowed"
+    },
+    {
+      "input": "8811077046381056611231560",
+      "allowDash": true,
+      "valid": false,
+      "note": "dash replaced by 0"
+    },
+    {
+      "input": "8811077046381056611231561",
+      "allowDash": true,
+      "valid": false,
+      "note": "dash replaced by 1"
+    },
+    {
+      "input": "9672435",
+      "allowDash": true,
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "9672435",
+      "allowDash": false,
+      "valid": true,
+      "note": "generated, dash disallowed"
+    },
+    {
+      "input": "9672436",
+      "allowDash": true,
+      "valid": false,
+      "note": "altered check digit"
+    },
+    {
+      "input": "063614",
+      "allowDash": true,
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "063614",
+      "allowDash": false,
+      "valid": true,
+      "note": "generated, dash disallowed"
+    },
+    {
+      "input": "063615",
+      "allowDash": true,
+      "valid": false,
+      "note": "altered check digit"
+    },
+    {
+      "input": "922",
+      "allowDash": true,
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "922",
+      "allowDash": false,
+      "valid": true,
+      "note": "generated, dash disallowed"
+    },
+    {
+      "input": "923",
+      "allowDash": true,
+      "valid": false,
+      "note": "altered check digit"
+    },
+    {
+      "input": "196622",
+      "allowDash": true,
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "196622",
+      "allowDash": false,
+      "valid": true,
+      "note": "generated, dash disallowed"
+    },
+    {
+      "input": "196623",
+      "allowDash": true,
+      "valid": false,
+      "note": "altered check digit"
+    },
+    {
+      "input": "123456701123458",
+      "allowDash": true,
+      "valid": true,
+      "note": "MPS example base 12345670112345 check 8"
+    },
+    {
+      "input": "569-",
+      "allowDash": true,
+      "valid": true,
+      "note": "MPS example dash"
+    },
+    {
+      "input": "569-",
+      "allowDash": false,
+      "valid": false,
+      "note": "MPS example dash, allowDash false"
+    },
+    {
+      "input": "000000569-",
+      "allowDash": true,
+      "valid": true,
+      "note": "padded dash"
+    },
+    {
+      "input": "45012",
+      "allowDash": true,
+      "valid": true,
+      "note": "example base 4501 MOD11"
+    },
+    {
+      "input": "45013",
+      "allowDash": true,
+      "valid": false,
+      "note": "MOD10 KID checked as MOD11"
+    },
+    {
+      "input": "5000000000000000000000009",
+      "allowDash": true,
+      "valid": true,
+      "note": "length 25"
+    },
+    {
+      "input": "00",
+      "allowDash": true,
+      "valid": true,
+      "note": "length 2"
+    },
+    {
+      "input": "-",
+      "allowDash": true,
+      "valid": false,
+      "note": "length 1 dash"
+    },
+    {
+      "input": "5",
+      "allowDash": true,
+      "valid": false,
+      "note": "length 1"
+    },
+    {
+      "input": "50000000000000000000000001",
+      "allowDash": true,
+      "valid": false,
+      "note": "length 26"
+    },
+    {
+      "input": "56-9",
+      "allowDash": true,
+      "valid": false,
+      "note": "dash not at end"
+    },
+    {
+      "input": "569--",
+      "allowDash": true,
+      "valid": false,
+      "note": "double dash"
+    },
+    {
+      "input": "56a-",
+      "allowDash": true,
+      "valid": false,
+      "note": "letter"
+    },
+    {
+      "input": "569−",
+      "allowDash": true,
+      "valid": false,
+      "note": "unicode minus not accepted"
+    },
+    {
+      "input": "5 6 9 -",
+      "allowDash": true,
+      "valid": true,
+      "note": "spaces removed"
+    },
+    {
+      "input": "",
+      "allowDash": true,
+      "valid": false,
+      "note": "empty"
+    },
+    {
+      "input": null,
+      "allowDash": true,
+      "valid": false,
+      "note": "not a string"
+    }
+  ],
+  "kidValidate": [
+    {
+      "input": "45013",
+      "allowDash": true,
+      "expected": {
+        "valid": true,
+        "mod10": true,
+        "mod11": false,
+        "normalized": "45013"
+      },
+      "note": "MOD10 only?"
+    },
+    {
+      "input": "45012",
+      "allowDash": true,
+      "expected": {
+        "valid": true,
+        "mod10": false,
+        "mod11": true,
+        "normalized": "45012"
+      },
+      "note": "MOD11"
+    },
+    {
+      "input": "569-",
+      "allowDash": true,
+      "expected": {
+        "valid": true,
+        "mod10": false,
+        "mod11": true,
+        "normalized": "569-"
+      },
+      "note": "dash"
+    },
+    {
+      "input": "123456701123453",
+      "allowDash": true,
+      "expected": {
+        "valid": true,
+        "mod10": true,
+        "mod11": false,
+        "normalized": "123456701123453"
+      },
+      "note": "MPS mod10"
+    },
+    {
+      "input": "123456701123458",
+      "allowDash": true,
+      "expected": {
+        "valid": true,
+        "mod10": false,
+        "mod11": true,
+        "normalized": "123456701123458"
+      },
+      "note": "MPS mod11"
+    },
+    {
+      "input": "12a",
+      "allowDash": true,
+      "expected": {
+        "valid": false,
+        "mod10": false,
+        "mod11": false,
+        "normalized": "12a"
+      },
+      "note": ""
+    },
+    {
+      "input": "",
+      "allowDash": true,
+      "expected": {
+        "valid": false,
+        "mod10": false,
+        "mod11": false,
+        "normalized": ""
+      },
+      "note": ""
+    },
+    {
+      "input": null,
+      "allowDash": true,
+      "expected": {
+        "valid": false,
+        "mod10": false,
+        "mod11": false,
+        "normalized": null
+      },
+      "note": "null"
+    },
+    {
+      "input": " 45013 ",
+      "allowDash": true,
+      "expected": {
+        "valid": true,
+        "mod10": true,
+        "mod11": false,
+        "normalized": "45013"
+      },
+      "note": "spaces"
+    },
+    {
+      "input": "4",
+      "allowDash": true,
+      "expected": {
+        "valid": false,
+        "mod10": false,
+        "mod11": false,
+        "normalized": "4"
+      },
+      "note": ""
+    },
+    {
+      "input": "0000000000",
+      "allowDash": true,
+      "expected": {
+        "valid": true,
+        "mod10": true,
+        "mod11": true,
+        "normalized": "0000000000"
+      },
+      "note": ""
+    },
+    {
+      "input": "569-",
+      "allowDash": false,
+      "expected": {
+        "valid": false,
+        "mod10": false,
+        "mod11": false,
+        "normalized": "569-"
+      },
+      "note": "dash disallowed"
+    },
+    {
+      "input": "299",
+      "allowDash": true,
+      "expected": {
+        "valid": true,
+        "mod10": true,
+        "mod11": true,
+        "normalized": "299"
+      },
+      "note": "valid for both"
+    }
+  ],
+  "orgNumberCheckDigit": [
+    {
+      "base": "97476067",
+      "expected": "3"
+    },
+    {
+      "base": "97476107",
+      "expected": "6"
+    },
+    {
+      "base": "12345678",
+      "expected": "5"
+    },
+    {
+      "base": "00000000",
+      "expected": "0"
+    },
+    {
+      "base": "99999999",
+      "expected": "9"
+    },
+    {
+      "base": "10000004",
+      "expected": "0"
+    },
+    {
+      "base": "10000013",
+      "expected": null
+    },
+    {
+      "base": "42797187",
+      "expected": "2"
+    },
+    {
+      "base": "86533864",
+      "expected": "3"
+    },
+    {
+      "base": "13563851",
+      "expected": null
+    },
+    {
+      "base": "86816844",
+      "expected": "7"
+    },
+    {
+      "base": "48948716",
+      "expected": "0"
+    },
+    {
+      "base": "1234567",
+      "expected": null
+    },
+    {
+      "base": "123456789",
+      "expected": null
+    },
+    {
+      "base": "1234567a",
+      "expected": null
+    },
+    {
+      "base": "",
+      "expected": null
+    },
+    {
+      "base": null,
+      "expected": null
+    }
+  ],
+  "orgNumberGenerate": [
+    {
+      "base": "97476067",
+      "expected": "974760673"
+    },
+    {
+      "base": "97476107",
+      "expected": "974761076"
+    },
+    {
+      "base": "12345678",
+      "expected": "123456785"
+    },
+    {
+      "base": "00000000",
+      "expected": "000000000"
+    },
+    {
+      "base": "99999999",
+      "expected": "999999999"
+    },
+    {
+      "base": "10000004",
+      "expected": "100000040"
+    },
+    {
+      "base": "10000013",
+      "expected": null
+    },
+    {
+      "base": "42797187",
+      "expected": "427971872"
+    },
+    {
+      "base": "86533864",
+      "expected": "865338643"
+    },
+    {
+      "base": "13563851",
+      "expected": null
+    },
+    {
+      "base": "86816844",
+      "expected": "868168447"
+    },
+    {
+      "base": "48948716",
+      "expected": "489487160"
+    }
+  ],
+  "orgNumberValidate": [
+    {
+      "input": "974760673",
+      "valid": true,
+      "note": "public/known"
+    },
+    {
+      "input": "974761076",
+      "valid": true,
+      "note": "public/known"
+    },
+    {
+      "input": "123456785",
+      "valid": true,
+      "note": "public/known"
+    },
+    {
+      "input": "974 760 673",
+      "valid": true,
+      "note": "spaces"
+    },
+    {
+      "input": "974 760 673",
+      "valid": true,
+      "note": "nbsp"
+    },
+    {
+      "input": "974760673",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "974760674",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "974761076",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "974761077",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "123456785",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "123456786",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "000000000",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "000000001",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "999999999",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "999999990",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "100000040",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "100000041",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "100000130",
+      "valid": false,
+      "note": "remainder 1 base, no valid check digit"
+    },
+    {
+      "input": "100000131",
+      "valid": false,
+      "note": "remainder 1 base, no valid check digit"
+    },
+    {
+      "input": "100000132",
+      "valid": false,
+      "note": "remainder 1 base, no valid check digit"
+    },
+    {
+      "input": "100000133",
+      "valid": false,
+      "note": "remainder 1 base, no valid check digit"
+    },
+    {
+      "input": "100000134",
+      "valid": false,
+      "note": "remainder 1 base, no valid check digit"
+    },
+    {
+      "input": "100000135",
+      "valid": false,
+      "note": "remainder 1 base, no valid check digit"
+    },
+    {
+      "input": "100000136",
+      "valid": false,
+      "note": "remainder 1 base, no valid check digit"
+    },
+    {
+      "input": "100000137",
+      "valid": false,
+      "note": "remainder 1 base, no valid check digit"
+    },
+    {
+      "input": "100000138",
+      "valid": false,
+      "note": "remainder 1 base, no valid check digit"
+    },
+    {
+      "input": "100000139",
+      "valid": false,
+      "note": "remainder 1 base, no valid check digit"
+    },
+    {
+      "input": "427971872",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "427971873",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "865338643",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "865338644",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "135638510",
+      "valid": false,
+      "note": "remainder 1 base, no valid check digit"
+    },
+    {
+      "input": "135638511",
+      "valid": false,
+      "note": "remainder 1 base, no valid check digit"
+    },
+    {
+      "input": "135638512",
+      "valid": false,
+      "note": "remainder 1 base, no valid check digit"
+    },
+    {
+      "input": "135638513",
+      "valid": false,
+      "note": "remainder 1 base, no valid check digit"
+    },
+    {
+      "input": "135638514",
+      "valid": false,
+      "note": "remainder 1 base, no valid check digit"
+    },
+    {
+      "input": "135638515",
+      "valid": false,
+      "note": "remainder 1 base, no valid check digit"
+    },
+    {
+      "input": "135638516",
+      "valid": false,
+      "note": "remainder 1 base, no valid check digit"
+    },
+    {
+      "input": "135638517",
+      "valid": false,
+      "note": "remainder 1 base, no valid check digit"
+    },
+    {
+      "input": "135638518",
+      "valid": false,
+      "note": "remainder 1 base, no valid check digit"
+    },
+    {
+      "input": "135638519",
+      "valid": false,
+      "note": "remainder 1 base, no valid check digit"
+    },
+    {
+      "input": "868168447",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "868168448",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "489487160",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "489487161",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "97476067",
+      "valid": false,
+      "note": "8 digits"
+    },
+    {
+      "input": "9747606730",
+      "valid": false,
+      "note": "10 digits"
+    },
+    {
+      "input": "97476067A",
+      "valid": false,
+      "note": "letter"
+    },
+    {
+      "input": "974-760-673",
+      "valid": false,
+      "note": "hyphen"
+    },
+    {
+      "input": "974.760.673",
+      "valid": false,
+      "note": "dots not accepted for org"
+    },
+    {
+      "input": "",
+      "valid": false,
+      "note": "empty"
+    },
+    {
+      "input": null,
+      "valid": false,
+      "note": "not a string"
+    },
+    {
+      "input": 974760673,
+      "valid": false,
+      "note": "number"
+    }
+  ],
+  "orgNumberFormat": [
+    {
+      "input": "974760673",
+      "expected": "974 760 673"
+    },
+    {
+      "input": "974 760 673",
+      "expected": "974 760 673"
+    },
+    {
+      "input": "123456780",
+      "expected": "123 456 780"
+    },
+    {
+      "input": "97476067",
+      "expected": null
+    },
+    {
+      "input": "9747606731",
+      "expected": null
+    },
+    {
+      "input": "abcdefghi",
+      "expected": null
+    },
+    {
+      "input": null,
+      "expected": null
+    },
+    {
+      "input": "",
+      "expected": null
+    }
+  ],
+  "accountNumberCheckDigit": [
+    {
+      "base": "1000000003",
+      "expected": "0"
+    },
+    {
+      "base": "1000000009",
+      "expected": null
+    },
+    {
+      "base": "0000000000",
+      "expected": "0"
+    },
+    {
+      "base": "1234567890",
+      "expected": "3"
+    },
+    {
+      "base": "9876543210",
+      "expected": "3"
+    },
+    {
+      "base": "7706391247",
+      "expected": "9"
+    },
+    {
+      "base": "6054665801",
+      "expected": "8"
+    },
+    {
+      "base": "8527100652",
+      "expected": "2"
+    },
+    {
+      "base": "9765285135",
+      "expected": "9"
+    },
+    {
+      "base": "9429356227",
+      "expected": "4"
+    },
+    {
+      "base": "3850045951",
+      "expected": "1"
+    },
+    {
+      "base": "123456789",
+      "expected": null
+    },
+    {
+      "base": "12345678901",
+      "expected": null
+    },
+    {
+      "base": "12345abcde",
+      "expected": null
+    },
+    {
+      "base": "",
+      "expected": null
+    },
+    {
+      "base": null,
+      "expected": null
+    }
+  ],
+  "accountNumberGenerate": [
+    {
+      "base": "1000000003",
+      "expected": "10000000030"
+    },
+    {
+      "base": "1000000009",
+      "expected": null
+    },
+    {
+      "base": "0000000000",
+      "expected": "00000000000"
+    },
+    {
+      "base": "1234567890",
+      "expected": "12345678903"
+    },
+    {
+      "base": "9876543210",
+      "expected": "98765432103"
+    },
+    {
+      "base": "7706391247",
+      "expected": "77063912479"
+    },
+    {
+      "base": "6054665801",
+      "expected": "60546658018"
+    },
+    {
+      "base": "8527100652",
+      "expected": "85271006522"
+    },
+    {
+      "base": "9765285135",
+      "expected": "97652851359"
+    },
+    {
+      "base": "9429356227",
+      "expected": "94293562274"
+    },
+    {
+      "base": "3850045951",
+      "expected": "38500459511"
+    }
+  ],
+  "accountNumberValidate": [
+    {
+      "input": "10000000030",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "1000.00.00030",
+      "valid": true,
+      "note": "dotted"
+    },
+    {
+      "input": "1000 00 00030",
+      "valid": true,
+      "note": "spaced"
+    },
+    {
+      "input": "10000000031",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "10000000090",
+      "valid": false,
+      "note": "remainder 1 base"
+    },
+    {
+      "input": "10000000091",
+      "valid": false,
+      "note": "remainder 1 base"
+    },
+    {
+      "input": "10000000092",
+      "valid": false,
+      "note": "remainder 1 base"
+    },
+    {
+      "input": "10000000093",
+      "valid": false,
+      "note": "remainder 1 base"
+    },
+    {
+      "input": "10000000094",
+      "valid": false,
+      "note": "remainder 1 base"
+    },
+    {
+      "input": "10000000095",
+      "valid": false,
+      "note": "remainder 1 base"
+    },
+    {
+      "input": "10000000096",
+      "valid": false,
+      "note": "remainder 1 base"
+    },
+    {
+      "input": "10000000097",
+      "valid": false,
+      "note": "remainder 1 base"
+    },
+    {
+      "input": "10000000098",
+      "valid": false,
+      "note": "remainder 1 base"
+    },
+    {
+      "input": "10000000099",
+      "valid": false,
+      "note": "remainder 1 base"
+    },
+    {
+      "input": "00000000000",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "0000.00.00000",
+      "valid": true,
+      "note": "dotted"
+    },
+    {
+      "input": "0000 00 00000",
+      "valid": true,
+      "note": "spaced"
+    },
+    {
+      "input": "00000000001",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "12345678903",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "1234.56.78903",
+      "valid": true,
+      "note": "dotted"
+    },
+    {
+      "input": "1234 56 78903",
+      "valid": true,
+      "note": "spaced"
+    },
+    {
+      "input": "12345678904",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "98765432103",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "9876.54.32103",
+      "valid": true,
+      "note": "dotted"
+    },
+    {
+      "input": "9876 54 32103",
+      "valid": true,
+      "note": "spaced"
+    },
+    {
+      "input": "98765432104",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "77063912479",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "7706.39.12479",
+      "valid": true,
+      "note": "dotted"
+    },
+    {
+      "input": "7706 39 12479",
+      "valid": true,
+      "note": "spaced"
+    },
+    {
+      "input": "77063912470",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "60546658018",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "6054.66.58018",
+      "valid": true,
+      "note": "dotted"
+    },
+    {
+      "input": "6054 66 58018",
+      "valid": true,
+      "note": "spaced"
+    },
+    {
+      "input": "60546658019",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "85271006522",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "8527.10.06522",
+      "valid": true,
+      "note": "dotted"
+    },
+    {
+      "input": "8527 10 06522",
+      "valid": true,
+      "note": "spaced"
+    },
+    {
+      "input": "85271006523",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "97652851359",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "9765.28.51359",
+      "valid": true,
+      "note": "dotted"
+    },
+    {
+      "input": "9765 28 51359",
+      "valid": true,
+      "note": "spaced"
+    },
+    {
+      "input": "97652851350",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "94293562274",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "9429.35.62274",
+      "valid": true,
+      "note": "dotted"
+    },
+    {
+      "input": "9429 35 62274",
+      "valid": true,
+      "note": "spaced"
+    },
+    {
+      "input": "94293562275",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "38500459511",
+      "valid": true,
+      "note": "generated"
+    },
+    {
+      "input": "3850.04.59511",
+      "valid": true,
+      "note": "dotted"
+    },
+    {
+      "input": "3850 04 59511",
+      "valid": true,
+      "note": "spaced"
+    },
+    {
+      "input": "38500459512",
+      "valid": false,
+      "note": "wrong check digit"
+    },
+    {
+      "input": "1000000003",
+      "valid": false,
+      "note": "10 digits"
+    },
+    {
+      "input": "100000000300",
+      "valid": false,
+      "note": "12 digits"
+    },
+    {
+      "input": "1000000003x",
+      "valid": false,
+      "note": "letter"
+    },
+    {
+      "input": "1000-00-00030",
+      "valid": false,
+      "note": "hyphen"
+    },
+    {
+      "input": "NO10000000030",
+      "valid": false,
+      "note": "IBAN prefix"
+    },
+    {
+      "input": "",
+      "valid": false,
+      "note": "empty"
+    },
+    {
+      "input": null,
+      "valid": false,
+      "note": "not a string"
+    }
+  ],
+  "accountNumberFormat": [
+    {
+      "input": "10000000030",
+      "expected": "1000.00.00030"
+    },
+    {
+      "input": "1000.00.00030",
+      "expected": "1000.00.00030"
+    },
+    {
+      "input": "1000 00 00030",
+      "expected": "1000.00.00030"
+    },
+    {
+      "input": "00000000000",
+      "expected": "0000.00.00000"
+    },
+    {
+      "input": "1000000003",
+      "expected": null
+    },
+    {
+      "input": "100000000301",
+      "expected": null
+    },
+    {
+      "input": null,
+      "expected": null
+    },
+    {
+      "input": "abcdefghijk",
+      "expected": null
+    }
+  ]
+}

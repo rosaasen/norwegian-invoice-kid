@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+.pytest_cache/
+.mypy_cache/
+
+# test and coverage output
+coverage/
+.coverage
+htmlcov/
+*.log
+
+# secrets
+.env
+.env.*
+
+# editors and OS
+.DS_Store
+.idea/
+.vscode/

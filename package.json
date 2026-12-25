@@ -1,0 +1,54 @@
+{
+  "name": "norwegian-invoice-kid",
+  "version": "1.0.0",
+  "description": "Zero-dependency generation, validation and formatting of Norwegian KID numbers (MOD10/MOD11), organisation numbers and bank account numbers.",
+  "type": "module",
+  "license": "MIT",
+  "author": "ROSÅSEN AS",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rosaasen/norwegian-invoice-kid.git"
+  },
+  "homepage": "https://rosaasen.github.io/norwegian-invoice-kid/",
+  "bugs": {
+    "url": "https://github.com/rosaasen/norwegian-invoice-kid/issues"
+  },
+  "keywords": [
+    "norway",
+    "kid",
+    "kid-number",
+    "mod10",
+    "mod11",
+    "luhn",
+    "organisation-number",
+    "organisasjonsnummer",
+    "account-number",
+    "kontonummer",
+    "ocr",
+    "invoice"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "./js/dist/index.js",
+  "types": "./js/dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./js/dist/index.d.ts",
+      "default": "./js/dist/index.js"
+    }
+  },
+  "files": [
+    "js/dist",
+    "js/src",
+    "test-vectors.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && cp js/dist/index.js docs/norwegian-invoice-kid.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test js/test/*.test.mjs",
+    "test:python": "python3 -m unittest discover -s python/tests -v"
+  }
+}
